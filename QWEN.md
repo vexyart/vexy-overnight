@@ -397,8 +397,10 @@ python -m pytest tests/test_module.py -xvs
 python -m pytest -k "test_edge_cases" -xvs
 
 # Watch mode for continuous testing
+
 uvx pytest-watch -- -xvs</code>
 </cp>
+
 </section>
 <section>
 <h>6. Post-Work Activities</h>

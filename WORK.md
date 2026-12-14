@@ -1,5 +1,3 @@
-
-
 ## 2026-10-18: documentation plugins
 
 - Use MaterialX search, inherited metadata and a topic index; keep ordered navigation in awesome-nav.

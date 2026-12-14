@@ -18,26 +18,29 @@ ls ~/.claude/hooks ~/.codex  # are the hook scripts there?
 Work through the chain in [How continuation works](continuation.md) from the top.
 
 1. **Hook registered?** `vomgr status` must say `enabled` for the tool. If not, run `vomgr enable <tool>`.
-2. **Hook scripts present?** `~/.claude/hooks/vocl-go.py` and `vocl-new.py`, or `~/.codex/voco-go.py` and `voco-new.py`. If not, run `vomgr install`.
-3. **Continuation on?** `vomgr continuation status` must show `"enabled": true` for the tool that stopped. If it is off, the hook exits silently.
-4. **Can the hook import the package?** Run the same Python the hook uses:
 
-    ```bash
-    python3 -c "import vexy_overnight.hook_runtime"
-    ```
+1. **Hook scripts present?** `~/.claude/hooks/vocl-go.py` and `vocl-new.py`, or `~/.codex/voco-go.py` and `voco-new.py`. If not, run `vomgr install`.
 
-    A `ModuleNotFoundError` means the package is installed in a different environment, for example with `uv tool install`. Install it for this `python3`; see [Installation](installation.md#install-the-package).
+1. **Continuation on?** `vomgr continuation status` must show `"enabled": true` for the tool that stopped. If it is off, the hook exits silently.
 
-5. **Does the hook run at all?** Run it by hand, with the terminal step turned off:
+1. **Can the hook import the package?** Run the same Python the hook uses:
 
-    ```bash
-    cd ~/work/my-app
-    CLAUDE_PROJECT_DIR="$PWD" VOMGR_HOOK_FORCE_DIRECT=1 ~/.claude/hooks/vocl-go.py < /dev/null
-    ```
+   ```bash
+   python3 -c "import vexy_overnight.hook_runtime"
+   ```
 
-    This starts the next assistant in the current terminal. Errors are printed.
+   A `ModuleNotFoundError` means the package is installed in a different environment, for example with `uv tool install`. Install it for this `python3`; see [Installation](installation.md#install-the-package).
 
-6. **Job file written?** After the hook runs, `~/.claude/hooks/vocl-new.json` (or `~/.codex/voco-new.json`) should hold the command. Check the `command` and `cwd` fields.
+1. **Does the hook run at all?** Run it by hand, with the terminal step turned off:
+
+   ```bash
+   cd ~/work/my-app
+   CLAUDE_PROJECT_DIR="$PWD" VOMGR_HOOK_FORCE_DIRECT=1 ~/.claude/hooks/vocl-go.py < /dev/null
+   ```
+
+   This starts the next assistant in the current terminal. Errors are printed.
+
+1. **Job file written?** After the hook runs, `~/.claude/hooks/vocl-new.json` (or `~/.codex/voco-new.json`) should hold the command. Check the `command` and `cwd` fields.
 
 ## A terminal window opens, but the assistant does not start
 

@@ -15,10 +15,10 @@ assistant stops
 
 `vomgr enable` registers the hooks:
 
-| Assistant | Where | What is registered |
-| --- | --- | --- |
+| Assistant   | Where                                   | What is registered                                   |
+| ----------- | --------------------------------------- | ---------------------------------------------------- |
 | Claude Code | `~/.claude/settings.json`, `hooks.Stop` | `"~/.claude/hooks/vocl-go.py" "$CLAUDE_PROJECT_DIR"` |
-| Codex | `~/.codex/config.toml`, `notify` | `~/.codex/voco-go.py` |
+| Codex       | `~/.codex/config.toml`, `notify`        | `~/.codex/voco-go.py`                                |
 
 Claude runs its `Stop` hook when it finishes responding. Codex runs its `notify` program on its notification events.
 
@@ -29,15 +29,15 @@ The hook scripts start with `#!/usr/bin/env python3` and import `vexy_overnight.
 The Claude hook takes the first of these that exists:
 
 1. The directory in `$CLAUDE_PROJECT_DIR`.
-2. `project_dir` or `cwd` from the JSON that Claude sends on standard input.
-3. `$PWD`, or the current directory.
+1. `project_dir` or `cwd` from the JSON that Claude sends on standard input.
+1. `$PWD`, or the current directory.
 
 The Codex hook takes the first of these that exists:
 
 1. `cwd` or `working_directory` from the `context` field of the JSON payload.
-2. `cwd` from the payload.
-3. The `cwd` recorded in the most recently changed `~/.codex/sessions/*.jsonl` file.
-4. `$PWD`, or the current directory.
+1. `cwd` from the payload.
+1. The `cwd` recorded in the most recently changed `~/.codex/sessions/*.jsonl` file.
+1. `$PWD`, or the current directory.
 
 ## 3. The hook reads the preferences
 
@@ -50,12 +50,12 @@ From `~/.vexy-overnight/settings.toml` (created with defaults if missing; see [C
 
 The hook takes the prompt template of the tool that just stopped and fills in:
 
-| Placeholder | Value |
-| --- | --- |
-| `{todo}` | Up to five lines of `<project>/TODO.md` that start with `- [ ]`, or `No open TODO items.` |
-| `{plan}` | The first five non-empty lines of `<project>/PLAN.md`, or `No plan summary available.` |
-| `{target}` | The tool that will start next |
-| `{source}` | The tool that just stopped |
+| Placeholder | Value                                                                                     |
+| ----------- | ----------------------------------------------------------------------------------------- |
+| `{todo}`    | Up to five lines of `<project>/TODO.md` that start with `- [ ]`, or `No open TODO items.` |
+| `{plan}`    | The first five non-empty lines of `<project>/PLAN.md`, or `No plan summary available.`    |
+| `{target}`  | The tool that will start next                                                             |
+| `{source}`  | The tool that just stopped                                                                |
 
 If the template contains another `{…}` placeholder, the template is used as it is, without any substitution.
 
@@ -77,11 +77,11 @@ Carry on with:
 
 ## 5. The command for the next assistant
 
-| Target | Command |
-| --- | --- |
-| `claude` | `claude --continue --dangerously-skip-permissions --prompt "<prompt>"` |
-| `codex` | `codex --cd=<project> -m gpt5 --dangerously-bypass-approvals-and-sandbox --sandbox danger-full-access "<prompt>"` |
-| `gemini` | `gemini -c -y "<prompt>"` |
+| Target   | Command                                                                                                           |
+| -------- | ----------------------------------------------------------------------------------------------------------------- |
+| `claude` | `claude --continue --dangerously-skip-permissions --prompt "<prompt>"`                                            |
+| `codex`  | `codex --cd=<project> -m gpt5 --dangerously-bypass-approvals-and-sandbox --sandbox danger-full-access "<prompt>"` |
+| `gemini` | `gemini -c -y "<prompt>"`                                                                                         |
 
 The executable is resolved with `which`; if that fails, the bare name is used.
 
@@ -122,8 +122,8 @@ The next assistant gets these variables in its environment.
 The hook then starts the helper script (`vocl-new.py` or `voco-new.py`) in a new terminal:
 
 1. If `VOMGR_HOOK_FORCE_DIRECT=1` is set, it runs the helper directly in the hook's own process and skips the terminal.
-2. Otherwise it takes the terminal command for the target tool and platform from the preferences (`terminals.per_tool`, then `terminals.defaults`), replaces `{command}` with `cd <project> && <python> <helper>` and starts it without waiting.
-3. If no command is configured for the platform: on macOS it asks the application named in `$VOMGR_TERMINAL_APP` (default `Terminal`) to run the command through `osascript`; on Windows it opens `cmd.exe`; elsewhere it runs the helper directly.
+1. Otherwise it takes the terminal command for the target tool and platform from the preferences (`terminals.per_tool`, then `terminals.defaults`), replaces `{command}` with `cd <project> && <python> <helper>` and starts it without waiting.
+1. If no command is configured for the platform: on macOS it asks the application named in `$VOMGR_TERMINAL_APP` (default `Terminal`) to run the command through `osascript`; on Windows it opens `cmd.exe`; elsewhere it runs the helper directly.
 
 If the helper script is missing, the hook prints `Helper script … is missing. Re-run vomgr install.` and exits with `1`.
 
@@ -132,21 +132,25 @@ If the helper script is missing, the hook prints `Helper script … is missing. 
 The helper:
 
 1. Reads the job file. If it is missing or invalid, it prints a message and stops.
-2. Starts the command in the project directory, with the variables from `env` added to its environment.
-3. If `VOMGR_KILL_OLD` is `1` and `~/.vexy-overnight/session_state.json` records an earlier session, stops that process: it sends a terminate signal, waits up to five seconds, then kills it. It only does this when `psutil` is installed and the process name contains `claude`, `codex` or `gemini`.
-4. Records the new process in `~/.vexy-overnight/session_state.json`:
 
-    ```json
-    {
-      "tool": "codex",
-      "pid": 51976,
-      "start_time": "2026-10-12T23:06:51.040162",
-      "cwd": "…/proj"
-    }
-    ```
+1. Starts the command in the project directory, with the variables from `env` added to its environment.
 
-5. If notifications are on, prints `[vomgr] <message>`.
-6. Waits for the assistant to exit.
+1. If `VOMGR_KILL_OLD` is `1` and `~/.vexy-overnight/session_state.json` records an earlier session, stops that process: it sends a terminate signal, waits up to five seconds, then kills it. It only does this when `psutil` is installed and the process name contains `claude`, `codex` or `gemini`.
+
+1. Records the new process in `~/.vexy-overnight/session_state.json`:
+
+   ```json
+   {
+     "tool": "codex",
+     "pid": 51976,
+     "start_time": "2026-10-12T23:06:51.040162",
+     "cwd": "…/proj"
+   }
+   ```
+
+1. If notifications are on, prints `[vomgr] <message>`.
+
+1. Waits for the assistant to exit.
 
 ## Gemini
 

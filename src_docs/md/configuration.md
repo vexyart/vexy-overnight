@@ -7,15 +7,15 @@ tags: [Configuration]
 
 ## Where things are stored
 
-| Path | Written by | Content |
-| --- | --- | --- |
-| `~/.vexy-overnight/settings.toml` | `vomgr continuation`, `prompt`, `notify`, `terminal`; created with defaults by the first command or hook that reads it | Your preferences |
-| `~/.vexy-overnight/settings.toml.backup.<timestamp>` | every save of the preferences | The previous version |
-| `~/.vexy-overnight/session_state.json` | the helper scripts | The assistant process started last |
-| `~/.vexy-overnight/update.log` | `vomgr update` | Versions before and after updates |
-| `~/.claude/settings.json` | `vomgr enable/disable claude`, `install`, `uninstall` | Claude Code settings, including the `Stop` hook |
-| `~/.codex/config.toml` | `vomgr enable/disable codex`, `install`, `uninstall` | Codex settings, including `notify` |
-| `<file>.backup.<YYYYMMDD_HHMMSS>` | every change to the two files above | The previous version |
+| Path                                                 | Written by                                                                                                             | Content                                         |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `~/.vexy-overnight/settings.toml`                    | `vomgr continuation`, `prompt`, `notify`, `terminal`; created with defaults by the first command or hook that reads it | Your preferences                                |
+| `~/.vexy-overnight/settings.toml.backup.<timestamp>` | every save of the preferences                                                                                          | The previous version                            |
+| `~/.vexy-overnight/session_state.json`               | the helper scripts                                                                                                     | The assistant process started last              |
+| `~/.vexy-overnight/update.log`                       | `vomgr update`                                                                                                         | Versions before and after updates               |
+| `~/.claude/settings.json`                            | `vomgr enable/disable claude`, `install`, `uninstall`                                                                  | Claude Code settings, including the `Stop` hook |
+| `~/.codex/config.toml`                               | `vomgr enable/disable codex`, `install`, `uninstall`                                                                   | Codex settings, including `notify`              |
+| `<file>.backup.<YYYYMMDD_HHMMSS>`                    | every change to the two files above                                                                                    | The previous version                            |
 
 Backups are never deleted by `vomgr`. Remove old ones by hand.
 
@@ -101,11 +101,11 @@ With `true`, the helper stops the previously recorded assistant process after it
 
 These are read by the hook scripts:
 
-| Variable | Effect |
-| --- | --- |
-| `VOMGR_HOOK_FORCE_DIRECT` | `1` runs the helper in the hook's process instead of a new terminal. Useful for debugging. |
-| `VOMGR_TERMINAL_APP` | macOS application used by the `osascript` fallback when no terminal command is configured. Default `Terminal`. |
-| `CLAUDE_PROJECT_DIR` | Set by Claude Code; the Claude hook uses it as the project directory. |
-| `PWD` | Last-resort project directory for both hooks. |
+| Variable                  | Effect                                                                                                         |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `VOMGR_HOOK_FORCE_DIRECT` | `1` runs the helper in the hook's process instead of a new terminal. Useful for debugging.                     |
+| `VOMGR_TERMINAL_APP`      | macOS application used by the `osascript` fallback when no terminal command is configured. Default `Terminal`. |
+| `CLAUDE_PROJECT_DIR`      | Set by Claude Code; the Claude hook uses it as the project directory.                                          |
+| `PWD`                     | Last-resort project directory for both hooks.                                                                  |
 
 The helpers set these for the next assistant: `VOMGR_TARGET_TOOL`, `VOMGR_SOURCE_TOOL`, `VOMGR_PROMPT`, `VOMGR_PROJECT_DIR`, `VOMGR_NOTIFICATION_ENABLED`, `VOMGR_NOTIFICATION_MESSAGE`, `VOMGR_NOTIFICATION_SOUND`, `VOMGR_KILL_OLD`.

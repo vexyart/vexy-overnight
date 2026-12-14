@@ -15,30 +15,38 @@ description = 'Launch Claude, Codex and Gemini CLIs, hand a finished session ove
 readme = 'README.md' # Path to README file
 requires-python = '>=3.10' # Minimum Python version
 keywords = [
-    'ai', 'cli', 'claude', 'codex', 'gemini', 'hooks', 'automation', 'agents', 'llm'
+  'ai',
+  'cli',
+  'claude',
+  'codex',
+  'gemini',
+  'hooks',
+  'automation',
+  'agents',
+  'llm',
 ] # Keywords for PyPI search
 dynamic = ["version"] # Fields set dynamically at build time
 
 # PyPI classifiers for package categorization
 classifiers = [
-    'Development Status :: 4 - Beta', # Package maturity level
-    'Programming Language :: Python',
-    'Programming Language :: Python :: 3.10',
-    'Programming Language :: Python :: 3.11',
-    'Programming Language :: Python :: 3.12',
-    'Programming Language :: Python :: Implementation :: CPython',
-    'Programming Language :: Python :: Implementation :: PyPy',
-    'Operating System :: OS Independent',
-    'License :: OSI Approved :: MIT License',
-    'Intended Audience :: Developers',
+  'Development Status :: 4 - Beta',                              # Package maturity level
+  'Programming Language :: Python',
+  'Programming Language :: Python :: 3.10',
+  'Programming Language :: Python :: 3.11',
+  'Programming Language :: Python :: 3.12',
+  'Programming Language :: Python :: Implementation :: CPython',
+  'Programming Language :: Python :: Implementation :: PyPy',
+  'Operating System :: OS Independent',
+  'License :: OSI Approved :: MIT License',
+  'Intended Audience :: Developers',
 ]
 
 dependencies = [
-    'loguru>=0.7,<1.0',
-    "fire>=0.6.0",
-    'rich>=13.0.0',
-    'tomli>=2.0.0',
-    'tomli-w>=1.0.0',
+  'loguru>=0.7,<1.0',
+  "fire>=0.6.0",
+  'rich>=13.0.0',
+  'tomli>=2.0.0',
+  'tomli-w>=1.0.0',
 ]
 
 # Author information
@@ -69,28 +77,28 @@ Issues = 'https://github.com/vexyart/vexy-overnight/issues'
 
 # Development tools
 dev = [
-    'hatch>=1.12.0', # Project management and build tooling
-    'uv>=0.5.8', # Fast dependency resolver and installer
-    'ruff>=0.9.7', # Linting and formatting
-    'mypy>=1.15.0', # Type checking
-    'pre-commit>=4.1.0', # Git hook management
+  'hatch>=1.12.0',     # Project management and build tooling
+  'uv>=0.5.8',         # Fast dependency resolver and installer
+  'ruff>=0.9.7',       # Linting and formatting
+  'mypy>=1.15.0',      # Type checking
+  'pre-commit>=4.1.0', # Git hook management
 ]
 
 # Testing tools and frameworks
 test = [
-    'pytest>=8.3.4', # Testing framework - Keep pytest as is, update if newer pytest version is required
-    'pytest-cov>=6.0.0', # Coverage plugin for pytest - Keep pytest-cov as is, update if newer pytest-cov version is required
-    'pytest-xdist>=3.6.1', # Parallel test execution - Keep pytest-xdist as is, update if newer pytest-xdist version is required
-    'pytest-benchmark[histogram]>=5.1.0', # Benchmarking plugin - Keep pytest-benchmark as is, update if newer pytest-benchmark version is required
-    'pytest-asyncio>=0.25.3', # Async test support - Keep pytest-asyncio as is, update if newer pytest-asyncio version is required
-    'coverage[toml]>=7.6.12',
+  'pytest>=8.3.4',                      # Testing framework - Keep pytest as is, update if newer pytest version is required
+  'pytest-cov>=6.0.0',                  # Coverage plugin for pytest - Keep pytest-cov as is, update if newer pytest-cov version is required
+  'pytest-xdist>=3.6.1',                # Parallel test execution - Keep pytest-xdist as is, update if newer pytest-xdist version is required
+  'pytest-benchmark[histogram]>=5.1.0', # Benchmarking plugin - Keep pytest-benchmark as is, update if newer pytest-benchmark version is required
+  'pytest-asyncio>=0.25.3',             # Async test support - Keep pytest-asyncio as is, update if newer pytest-asyncio version is required
+  'coverage[toml]>=7.6.12',
 ]
 
 docs = [
-    "sphinx>=7.2.6",
-    "sphinx-rtd-theme>=2.0.0",
-    "sphinx-autodoc-typehints>=2.0.0",
-    "myst-parser>=3.0.0", # Markdown support in Sphinx
+  "sphinx>=7.2.6",
+  "sphinx-rtd-theme>=2.0.0",
+  "sphinx-autodoc-typehints>=2.0.0",
+  "myst-parser>=3.0.0",              # Markdown support in Sphinx
 ]
 
 #------------------------------------------------------------------------------
@@ -112,8 +120,8 @@ version-bump = "vexy_overnight.tools.version_bump:main"
 # Hatchling is a modern build backend for Python packaging
 # hatch-vcs integrates with version control systems for versioning
 requires = [
-    'hatchling>=1.27.0', # Keep hatchling as is, update if newer hatchling version is required
-    'hatch-vcs>=0.4.0', # Keep hatch-vcs as is, update if newer hatch-vcs version is required
+  'hatchling>=1.27.0', # Keep hatchling as is, update if newer hatchling version is required
+  'hatch-vcs>=0.4.0',  # Keep hatch-vcs as is, update if newer hatch-vcs version is required
 ]
 build-backend = 'hatchling.build' # Specifies Hatchling as the build backend
 
@@ -127,19 +135,21 @@ build-backend = 'hatchling.build' # Specifies Hatchling as the build backend
 exclude = ["**/__pycache__", "**/.pytest_cache", "**/.mypy_cache"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/vexy_overnight"] # includes py.typed and the hooks_tpl/ templates
+packages = [
+  "src/vexy_overnight",
+] # includes py.typed and the hooks_tpl/ templates
 reproducible = true
 
 # Source distribution: ship the package, tests and project metadata only
 [tool.hatch.build.targets.sdist]
 include = [
-    "src/vexy_overnight",
-    "tests",
-    "README.md",
-    "CHANGELOG.md",
-    "DEPENDENCIES.md",
-    "LICENSE",
-    "pyproject.toml",
+  "src/vexy_overnight",
+  "tests",
+  "README.md",
+  "CHANGELOG.md",
+  "DEPENDENCIES.md",
+  "LICENSE",
+  "pyproject.toml",
 ]
 
 
@@ -174,8 +184,7 @@ package = true
 [tool.hatch.envs.default]
 installer = 'uv'
 features = ['dev', 'test']
-dependencies = [
-]
+dependencies = []
 
 # Commands available in the default environment
 [tool.hatch.envs.default.scripts]
@@ -186,10 +195,19 @@ test-cov = "python -m pytest --cov-report=term-missing --cov-config=pyproject.to
 # Run type checking
 type-check = "python -m mypy src/vexy_overnight tests"
 # Run linting and formatting
-lint = ["python -m ruff check src/vexy_overnight tests", "python -m ruff format --respect-gitignore src/vexy_overnight tests"]
+lint = [
+  "python -m ruff check src/vexy_overnight tests",
+  "python -m ruff format --respect-gitignore src/vexy_overnight tests",
+]
 # Format and fix style issues
-fmt = ["python -m ruff format --respect-gitignore src/vexy_overnight tests", "python -m ruff check --fix src/vexy_overnight tests"]
-fix = ["python -m ruff check --fix --unsafe-fixes src/vexy_overnight tests", "python -m ruff format --respect-gitignore src/vexy_overnight tests"]
+fmt = [
+  "python -m ruff format --respect-gitignore src/vexy_overnight tests",
+  "python -m ruff check --fix src/vexy_overnight tests",
+]
+fix = [
+  "python -m ruff check --fix --unsafe-fixes src/vexy_overnight tests",
+  "python -m ruff format --respect-gitignore src/vexy_overnight tests",
+]
 
 #------------------------------------------------------------------------------
 # SPECIALIZED ENVIRONMENTS
@@ -198,7 +216,7 @@ fix = ["python -m ruff check --fix --unsafe-fixes src/vexy_overnight tests", "py
 
 # Dedicated environment for linting and code quality checks
 [tool.hatch.envs.lint]
-detached = true # Create a separate, isolated environment
+detached = true    # Create a separate, isolated environment
 features = ['dev'] # Use dev extras  dependencies 
 installer = 'uv'
 
@@ -207,10 +225,19 @@ installer = 'uv'
 # Type checking with automatic type installation
 typing = "python -m mypy --install-types --non-interactive {args:src/vexy_overnight tests}"
 # Check style and format code
-style = ["python -m ruff check {args:.}", "python -m ruff format --respect-gitignore {args:.}"]
+style = [
+  "python -m ruff check {args:.}",
+  "python -m ruff format --respect-gitignore {args:.}",
+]
 # Format and fix style issues
-fmt = ["python -m ruff format --respect-gitignore {args:.}", "python -m ruff check --fix {args:.}"]
-fix = ["python -m ruff check --fix --unsafe-fixes {args:.}", "python -m ruff format --respect-gitignore {args:.}"]
+fmt = [
+  "python -m ruff format --respect-gitignore {args:.}",
+  "python -m ruff check --fix {args:.}",
+]
+fix = [
+  "python -m ruff check --fix --unsafe-fixes {args:.}",
+  "python -m ruff format --respect-gitignore {args:.}",
+]
 # Run all ops
 all = ["style", "typing", "fix"]
 
@@ -268,25 +295,23 @@ tests = ["tests", "*/vexy-overnight/tests"]
 [tool.coverage.report]
 # Lines to exclude from coverage reporting
 exclude_lines = [
-    'no cov', # Custom marker to skip coverage
-    'if __name__ == .__main__.:', # Script execution guard
-    'if TYPE_CHECKING:', # Type checking imports and code
-    'pass', # Empty pass statements
-    'raise NotImplementedError', # Unimplemented method placeholders
-    'raise ImportError', # Import error handling
-    'except ImportError', # Import error handling
-    'except KeyError', # Common error handling
-    'except AttributeError', # Common error handling
-    'except NotImplementedError', # Common error handling
+  'no cov',                     # Custom marker to skip coverage
+  'if __name__ == .__main__.:', # Script execution guard
+  'if TYPE_CHECKING:',          # Type checking imports and code
+  'pass',                       # Empty pass statements
+  'raise NotImplementedError',  # Unimplemented method placeholders
+  'raise ImportError',          # Import error handling
+  'except ImportError',         # Import error handling
+  'except KeyError',            # Common error handling
+  'except AttributeError',      # Common error handling
+  'except NotImplementedError', # Common error handling
 ]
 
 [tool.coverage.run]
 source_pkgs = ["vexy_overnight", "tests"]
-branch = true # Measure branch coverage (if/else statements)
-parallel = true # Support parallel test execution
-omit = [
-    "src/vexy_overnight/__about__.py",
-]
+branch = true                              # Measure branch coverage (if/else statements)
+parallel = true                            # Support parallel test execution
+omit = ["src/vexy_overnight/__about__.py"]
 
 #------------------------------------------------------------------------------
 # MYPY CONFIGURATION
@@ -332,21 +357,21 @@ filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
 log_cli = true
 log_cli_level = "INFO"
 markers = [
-    "benchmark: marks tests as benchmarks (select with '-m benchmark')",
-    "unit: mark a test as a unit test",
-    "integration: mark a test as an integration test",
-    "permutation: tests for permutation functionality", 
-    "parameter: tests for parameter parsing",
-    "prompt: tests for prompt parsing",
+  "benchmark: marks tests as benchmarks (select with '-m benchmark')",
+  "unit: mark a test as a unit test",
+  "integration: mark a test as an integration test",
+  "permutation: tests for permutation functionality",
+  "parameter: tests for parameter parsing",
+  "prompt: tests for prompt parsing",
 ]
 norecursedirs = [
-    ".*",
-    "build",
-    "dist", 
-    "venv",
-    "__pycache__",
-    "*.egg-info",
-    "_private",
+  ".*",
+  "build",
+  "dist",
+  "venv",
+  "__pycache__",
+  "*.egg-info",
+  "_private",
 ]
 python_classes = ["Test*"]
 python_files = ["test_*.py"]
@@ -361,14 +386,14 @@ histogram = true
 storage = "file"
 save-data = true
 compare = [
-    "min",    # Minimum time
-    "max",    # Maximum time
-    "mean",   # Mean time
-    "stddev", # Standard deviation
-    "median", # Median time
-    "iqr",    # Inter-quartile range
-    "ops",    # Operations per second
-    "rounds", # Number of rounds
+  "min",    # Minimum time
+  "max",    # Maximum time
+  "mean",   # Mean time
+  "stddev", # Standard deviation
+  "median", # Median time
+  "iqr",    # Inter-quartile range
+  "ops",    # Operations per second
+  "rounds", # Number of rounds
 ]
 
 #------------------------------------------------------------------------------
@@ -386,15 +411,15 @@ quote-style = "double"
 
 [tool.ruff.lint]
 select = [
-    'E',  # pycodestyle errors
-    'F',  # pyflakes errors
-    'B',  # flake8-bugbear
-    'I',  # import sorting
-    'N',  # pep8-naming
-    'UP', # modern Python upgrades
+  'E',  # pycodestyle errors
+  'F',  # pyflakes errors
+  'B',  # flake8-bugbear
+  'I',  # import sorting
+  'N',  # pep8-naming
+  'UP', # modern Python upgrades
 ]
 ignore = [
-    'E501', # rely on the formatter for line length
+  'E501', # rely on the formatter for line length
 ]
 # extend-ignore = [".git", ".venv", "venv", "dist", "build"]
 

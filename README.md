@@ -124,12 +124,14 @@ version-bump --verbose
 ```
 
 The `version-bump` tool automatically:
+
 - Detects the latest version tag (e.g., `v1.2.3`)
 - Increments the patch version (e.g., `v1.2.4`)
 - Creates a new Git tag
 - Pushes the tag to the remote repository
 
 **Requirements:**
+
 - Clean working directory (no uncommitted changes)
 - Git repository with remote configured
 - Existing version tags in `vX.Y.Z` format (or starts with `v1.0.0`)
@@ -244,8 +246,9 @@ MIT License
 ## Contributing
 
 Contributions welcome! Please ensure:
+
 - All tests pass
 - 80%+ code coverage
 - Type hints on all functions
 - No functions over 20 lines
-- No files over 200 lines 
+- No files over 200 lines

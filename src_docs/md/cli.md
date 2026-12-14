@@ -24,8 +24,8 @@ vomgr install [--backup_legacy] [--migrate]
 ```
 
 1. With `--backup_legacy`: back up `~/.claude/settings.json`, `~/.codex/config.toml` and `~/.gemini/config.json` if they exist.
-2. Write the hook scripts into `~/.claude/hooks/`, `~/.codex/` and `~/.gemini/`. Existing copies are overwritten.
-3. With `--migrate`: replace hook commands that mention `claude4ever.py` or `codex4ever.py` with the new scripts. Without it: create `~/.claude/settings.json` (`{}`) and `~/.codex/config.toml` (empty) if they are missing.
+1. Write the hook scripts into `~/.claude/hooks/`, `~/.codex/` and `~/.gemini/`. Existing copies are overwritten.
+1. With `--migrate`: replace hook commands that mention `claude4ever.py` or `codex4ever.py` with the new scripts. Without it: create `~/.claude/settings.json` (`{}`) and `~/.codex/config.toml` (empty) if they are missing.
 
 Output: one line per step, ending with `Installation complete`.
 
@@ -92,13 +92,13 @@ vomgr rules --replace='["old text", "new text"]'
 vomgr rules --sync --global_mode
 ```
 
-| Flag | Effect |
-| --- | --- |
-| `--sync` | Link all copies of each instruction file to the most recently changed one |
-| `--append=TEXT` | Append `TEXT` to the most recent copy of each instruction file |
-| `--search=TEXT` | Count lines containing `TEXT` in each instruction file |
-| `--replace=[OLD, NEW]` | Replace `OLD` with `NEW` in every copy |
-| `--global_mode` | Work on the assistants' home directories instead of the current directory |
+| Flag                   | Effect                                                                    |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `--sync`               | Link all copies of each instruction file to the most recently changed one |
+| `--append=TEXT`        | Append `TEXT` to the most recent copy of each instruction file            |
+| `--search=TEXT`        | Count lines containing `TEXT` in each instruction file                    |
+| `--replace=[OLD, NEW]` | Replace `OLD` with `NEW` in every copy                                    |
+| `--global_mode`        | Work on the assistants' home directories instead of the current directory |
 
 Flags can be combined; the actions run in the order of the table. With no action flag, the output is `No rules action performed`. See [Instruction files](rules.md) for what each action does to the files.
 
@@ -113,25 +113,25 @@ vomgr update --self_update [--dry_run]
 vomgr update --all
 ```
 
-| Flag | Effect |
-| --- | --- |
-| `--check` | Print `tool: current -> available` for `claude`, `codex`, `gemini` and `vexy-overnight` |
-| `--cli` | Update the assistant CLIs (see below) |
-| `--self_update` | Upgrade the `vexy-overnight` package |
-| `--all` | `--cli` and `--self_update` |
-| `--dry_run` | Log what would run, change nothing |
-| `--skip` | List of tool names to leave out of `--cli` |
+| Flag            | Effect                                                                                  |
+| --------------- | --------------------------------------------------------------------------------------- |
+| `--check`       | Print `tool: current -> available` for `claude`, `codex`, `gemini` and `vexy-overnight` |
+| `--cli`         | Update the assistant CLIs (see below)                                                   |
+| `--self_update` | Upgrade the `vexy-overnight` package                                                    |
+| `--all`         | `--cli` and `--self_update`                                                             |
+| `--dry_run`     | Log what would run, change nothing                                                      |
+| `--skip`        | List of tool names to leave out of `--cli`                                              |
 
 `--cli` runs `npm install -g` for each of these packages, then `brew update` and `brew upgrade codex`:
 
-| Name | npm package |
-| --- | --- |
-| `claude` | `@anthropic-ai/claude-code@latest` |
-| `gemini` | `@google/gemini-cli@nightly` |
-| `llxprt` | `@vybestack/llxprt-code@nightly` |
-| `qwen` | `@qwen-code/qwen-code@nightly` |
-| `terragon` | `@terragon-labs/cli@latest` |
-| `justevery` | `@just-every/code@latest` |
+| Name        | npm package                        |
+| ----------- | ---------------------------------- |
+| `claude`    | `@anthropic-ai/claude-code@latest` |
+| `gemini`    | `@google/gemini-cli@nightly`       |
+| `llxprt`    | `@vybestack/llxprt-code@nightly`   |
+| `qwen`      | `@qwen-code/qwen-code@nightly`     |
+| `terragon`  | `@terragon-labs/cli@latest`        |
+| `justevery` | `@just-every/code@latest`          |
 
 `--self_update` runs `uv pip install --upgrade vexy-overnight` if `uv` is on `PATH`, otherwise `python -m pip install --upgrade vexy-overnight` with the Python that runs `vomgr`.
 

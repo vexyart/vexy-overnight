@@ -15,9 +15,9 @@ Each AI assistant reads its own instruction file: Claude Code reads `CLAUDE.md`,
 
 ## Where it looks
 
-| Mode | Searched recursively |
-| --- | --- |
-| Default | The current directory |
+| Mode            | Searched recursively                                                                         |
+| --------------- | -------------------------------------------------------------------------------------------- |
+| Default         | The current directory                                                                        |
 | `--global_mode` | `~/.claude`, `~/.codex`, `~/.gemini`, `~/.qwen`, `~/.llxprt`, `~/.cursor` (those that exist) |
 
 When `fd` is installed, the search runs `fd -t f <name> <dir>`. `fd` skips hidden files and directories and anything listed in `.gitignore`, so `.cursorrules` is not found in that case. It also reads the name as a regular expression, so a file such as `OLD_CLAUDE.md` matches `CLAUDE.md` too. Without `fd`, the search uses Python's recursive glob, which matches the exact name, including hidden files.
@@ -33,12 +33,12 @@ vomgr rules --sync
 For each name with two or more copies:
 
 1. Pick the "parent": the non-empty copy with the most recent modification time.
-2. Replace every other copy with a hard link to the parent. If a hard link fails (for example across file systems), use a symbolic link.
+1. Replace every other copy with a hard link to the parent. If a hard link fails (for example across file systems), use a symbolic link.
 
 After syncing, editing any copy edits all of them.
 
 !!! warning
-    `--sync` deletes the other copies before linking them. Their content is lost unless it is in version control. It links files of the same name only: `CLAUDE.md` files are linked to each other, not to `AGENTS.md`.
+`--sync` deletes the other copies before linking them. Their content is lost unless it is in version control. It links files of the same name only: `CLAUDE.md` files are linked to each other, not to `AGENTS.md`.
 
 Example: a repository with `CLAUDE.md` at the root and an older `docs/CLAUDE.md`:
 

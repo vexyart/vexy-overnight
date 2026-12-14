@@ -2,22 +2,22 @@
 
 ## Repository layout
 
-| Path | Content |
-| --- | --- |
-| `src/vexy_overnight/cli.py` | `VomgrCLI` and the preference groups behind `vomgr` |
-| `src/vexy_overnight/config.py` | `ConfigManager`: edits `~/.claude/settings.json` and `~/.codex/config.toml` with backup and rollback |
-| `src/vexy_overnight/hooks.py` | `HookManager`: renders the hook templates into the home directory |
-| `src/vexy_overnight/hooks_tpl/` | Templates for `vocl-go.py`, `vocl-new.py`, `voco-go.py`, `voco-new.py`, `voge-go.py` |
-| `src/vexy_overnight/hook_runtime.py` | Code shared by the rendered hooks: prompt, command, terminal, launch |
-| `src/vexy_overnight/user_settings.py` | Reads and writes `~/.vexy-overnight/settings.toml` |
-| `src/vexy_overnight/session_state.py` | Records and stops assistant sessions |
-| `src/vexy_overnight/launchers.py` | `LauncherManager`, `vocl`, `voco`, `voge` |
-| `src/vexy_overnight/rules.py` | `RulesManager` for instruction files |
-| `src/vexy_overnight/updater.py` | `UpdateManager` for `vomgr update` |
-| `src/vexy_overnight/tools/version_bump.py` | `version-bump` |
-| `src/vexy_overnight/vexy_overnight.py` | `Config`, `Summary` and `process_data`, kept for compatibility with early releases |
-| `tests/` | pytest suite |
-| `src_docs/` | Documentation source (this site) |
+| Path                                       | Content                                                                                              |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `src/vexy_overnight/cli.py`                | `VomgrCLI` and the preference groups behind `vomgr`                                                  |
+| `src/vexy_overnight/config.py`             | `ConfigManager`: edits `~/.claude/settings.json` and `~/.codex/config.toml` with backup and rollback |
+| `src/vexy_overnight/hooks.py`              | `HookManager`: renders the hook templates into the home directory                                    |
+| `src/vexy_overnight/hooks_tpl/`            | Templates for `vocl-go.py`, `vocl-new.py`, `voco-go.py`, `voco-new.py`, `voge-go.py`                 |
+| `src/vexy_overnight/hook_runtime.py`       | Code shared by the rendered hooks: prompt, command, terminal, launch                                 |
+| `src/vexy_overnight/user_settings.py`      | Reads and writes `~/.vexy-overnight/settings.toml`                                                   |
+| `src/vexy_overnight/session_state.py`      | Records and stops assistant sessions                                                                 |
+| `src/vexy_overnight/launchers.py`          | `LauncherManager`, `vocl`, `voco`, `voge`                                                            |
+| `src/vexy_overnight/rules.py`              | `RulesManager` for instruction files                                                                 |
+| `src/vexy_overnight/updater.py`            | `UpdateManager` for `vomgr update`                                                                   |
+| `src/vexy_overnight/tools/version_bump.py` | `version-bump`                                                                                       |
+| `src/vexy_overnight/vexy_overnight.py`     | `Config`, `Summary` and `process_data`, kept for compatibility with early releases                   |
+| `tests/`                                   | pytest suite                                                                                         |
+| `src_docs/`                                | Documentation source (this site)                                                                     |
 
 The hook templates are rendered with Python's `str.format`. Literal braces in a template must be doubled, which is why the templates write `dict()` instead of `{}`.
 
@@ -72,12 +72,13 @@ Sources are in `src_docs/md/`, the configuration in `src_docs/mkdocs.yml`. The `
 ## Release
 
 1. Export a PyPI token for `uv publish`, for example `UV_PUBLISH_TOKEN`.
-2. Run:
 
-    ```bash
-    ./publish.sh
-    ```
+1. Run:
 
-    `gitnextver` commits pending changes, tags the next `vX.Y.Z` and pushes. The script then builds from that tag and uploads with `uv publish`.
+   ```bash
+   ./publish.sh
+   ```
+
+   `gitnextver` commits pending changes, tags the next `vX.Y.Z` and pushes. The script then builds from that tag and uploads with `uv publish`.
 
 The pushed tag also triggers the `Release` workflow, which builds the package, uploads it to PyPI with `skip-existing` and creates a GitHub release.
