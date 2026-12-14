@@ -746,33 +746,43 @@
 <ul>
 <li>Python 3.10 or newer (<code>requires-python = "&gt;=3.10"</code>).</li>
 <li>macOS or Linux. The hooks call <code>which</code>, and the default terminal commands use Terminal.app on macOS and <code>gnome-terminal</code> on Linux. A Windows terminal command is defined but untested here.</li>
-<li>At least one of the assistants you want to drive:<ul>
+<li>At least one of the assistants you want to drive:</li>
 <li>Claude Code: <code>npm install -g @anthropic-ai/claude-code</code></li>
 <li>Codex: <code>brew install codex</code></li>
 <li>Gemini CLI: <code>npm install -g @google/gemini-cli</code></li>
 </ul>
-</li>
-</ul>
 <p>The Python dependencies are <code>loguru</code>, <code>fire</code>, <code>rich</code>, <code>tomli</code> and <code>tomli-w</code>. <code>psutil</code> is optional: without it, the previous assistant process is not stopped when a new one takes over.</p>
 <h2 id="install-the-package">Install the package<a class="headerlink" href="#install-the-package" title="Permanent link">&para;</a></h2>
 <p>The hook scripts that <code>vomgr install</code> writes run with <code>#!/usr/bin/env python3</code> and import <code>vexy_overnight</code>. The one requirement is that the <code>python3</code> on your <code>PATH</code> can import the package. The commands below are common ways to get there; they were not tested for this page, and on a Python managed by Homebrew or the operating system, <code>pip install --user</code> and <code>uv pip install --system</code> can refuse with an <code>externally-managed-environment</code> error (PEP 668). In that case use a Python you control, for example one installed with <code>uv python install</code> or <code>pyenv</code>, and put it first on your <code>PATH</code>.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">pip (user install)</label><label for="__tabbed_1_2">uv into the system Python</label><label for="__tabbed_1_3">uv tool (commands only)</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">pip (user install)</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>vexy-overnight
+<div class="tabbed-block"></div>
+</div>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>```bash
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python3 -m pip install --user vexy-overnight
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>```
 </code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:1"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">uv into the system Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block"></div>
 </div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--system<span class="w"> </span>vexy-overnight
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>```bash
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>uv pip install --system vexy-overnight
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>```
 </code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:1"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">uv tool (commands only)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block"></div>
 </div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>vexy-overnight
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>```bash
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>uv tool install vexy-overnight
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>```
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>This puts `vomgr`, `vocl`, `voco`, `voge` and `version-bump` on your `PATH`, but in an isolated environment. The hook scripts then cannot import `vexy_overnight` unless that environment's Python is the `python3` on your `PATH`. Use one of the other two methods if you want continuation.
 </code></pre></div>
-<p>This puts <code>vomgr</code>, <code>vocl</code>, <code>voco</code>, <code>voge</code> and <code>version-bump</code> on your <code>PATH</code>, but in an isolated environment. The hook scripts then cannot import <code>vexy_overnight</code> unless that environment's Python is the <code>python3</code> on your <code>PATH</code>. Use one of the other two methods if you want continuation.</p>
-</div>
-</div>
-</div>
 <p>Check the installation:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>vomgr<span class="w"> </span>version
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import vexy_overnight; print(vexy_overnight.__version__)"</span>
@@ -828,12 +838,12 @@
 </ul>
 <h2 id="uninstall">Uninstall<a class="headerlink" href="#uninstall" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Remove the hooks and the hook entries from the assistants' configs:</p>
+<li>Remove the hooks and the hook entries from the assistants' configs:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>vomgr<span class="w"> </span>uninstall
 </code></pre></div>
 <p>This deletes the files in the table above (except <code>settings.json</code> and <code>config.toml</code>), removes the <code>Stop</code> hook from <code>~/.claude/settings.json</code> and the <code>notify</code> entry from <code>~/.codex/config.toml</code>.</p>
-</li>
+<ol>
 <li>
 <p>Remove the package with the tool you installed it with, for example <code>python3 -m pip uninstall vexy-overnight</code>.</p>
 </li>

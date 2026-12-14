@@ -927,14 +927,16 @@
 <p>Sources are in <code>src_docs/md/</code>, the configuration in <code>src_docs/mkdocs.yml</code>. The <code>Docs</code> workflow rebuilds <code>docs/</code> on each push to <code>main</code> that touches <code>src_docs/</code>.</p>
 <h2 id="release">Release<a class="headerlink" href="#release" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Export a PyPI token for <code>uv publish</code>, for example <code>UV_PUBLISH_TOKEN</code>.</li>
+<li>
+<p>Export a PyPI token for <code>uv publish</code>, for example <code>UV_PUBLISH_TOKEN</code>.</p>
+</li>
 <li>
 <p>Run:</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>./publish.sh
 </code></pre></div>
 <p><code>gitnextver</code> commits pending changes, tags the next <code>vX.Y.Z</code> and pushes. The script then builds from that tag and uploads with <code>uv publish</code>.</p>
-</li>
-</ol>
 <p>The pushed tag also triggers the <code>Release</code> workflow, which builds the package, uploads it to PyPI with <code>skip-existing</code> and creates a GitHub release.</p>
 
 

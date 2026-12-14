@@ -926,25 +926,31 @@
 <h2 id="nothing-happens-when-the-assistant-stops">Nothing happens when the assistant stops<a class="headerlink" href="#nothing-happens-when-the-assistant-stops" title="Permanent link">&para;</a></h2>
 <p>Work through the chain in <a href="../continuation/">How continuation works</a> from the top.</p>
 <ol>
-<li><strong>Hook registered?</strong> <code>vomgr status</code> must say <code>enabled</code> for the tool. If not, run <code>vomgr enable &lt;tool&gt;</code>.</li>
-<li><strong>Hook scripts present?</strong> <code>~/.claude/hooks/vocl-go.py</code> and <code>vocl-new.py</code>, or <code>~/.codex/voco-go.py</code> and <code>voco-new.py</code>. If not, run <code>vomgr install</code>.</li>
-<li><strong>Continuation on?</strong> <code>vomgr continuation status</code> must show <code>"enabled": true</code> for the tool that stopped. If it is off, the hook exits silently.</li>
+<li>
+<p><strong>Hook registered?</strong> <code>vomgr status</code> must say <code>enabled</code> for the tool. If not, run <code>vomgr enable &lt;tool&gt;</code>.</p>
+</li>
+<li>
+<p><strong>Hook scripts present?</strong> <code>~/.claude/hooks/vocl-go.py</code> and <code>vocl-new.py</code>, or <code>~/.codex/voco-go.py</code> and <code>voco-new.py</code>. If not, run <code>vomgr install</code>.</p>
+</li>
+<li>
+<p><strong>Continuation on?</strong> <code>vomgr continuation status</code> must show <code>"enabled": true</code> for the tool that stopped. If it is off, the hook exits silently.</p>
+</li>
 <li>
 <p><strong>Can the hook import the package?</strong> Run the same Python the hook uses:</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import vexy_overnight.hook_runtime"</span>
 </code></pre></div>
 <p>A <code>ModuleNotFoundError</code> means the package is installed in a different environment, for example with <code>uv tool install</code>. Install it for this <code>python3</code>; see <a href="../installation/#install-the-package">Installation</a>.</p>
-</li>
-<li>
-<p><strong>Does the hook run at all?</strong> Run it by hand, with the terminal step turned off:</p>
+<ol>
+<li><strong>Does the hook run at all?</strong> Run it by hand, with the terminal step turned off:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>~/work/my-app
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nv">CLAUDE_PROJECT_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span><span class="w"> </span><span class="nv">VOMGR_HOOK_FORCE_DIRECT</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>~/.claude/hooks/vocl-go.py<span class="w"> </span>&lt;<span class="w"> </span>/dev/null
 </code></pre></div>
 <p>This starts the next assistant in the current terminal. Errors are printed.</p>
-</li>
-<li>
-<p><strong>Job file written?</strong> After the hook runs, <code>~/.claude/hooks/vocl-new.json</code> (or <code>~/.codex/voco-new.json</code>) should hold the command. Check the <code>command</code> and <code>cwd</code> fields.</p>
-</li>
+<ol>
+<li><strong>Job file written?</strong> After the hook runs, <code>~/.claude/hooks/vocl-new.json</code> (or <code>~/.codex/voco-new.json</code>) should hold the command. Check the <code>command</code> and <code>cwd</code> fields.</li>
 </ol>
 <h2 id="a-terminal-window-opens-but-the-assistant-does-not-start">A terminal window opens, but the assistant does not start<a class="headerlink" href="#a-terminal-window-opens-but-the-assistant-does-not-start" title="Permanent link">&para;</a></h2>
 <p>The terminal command did not run the helper. On macOS the default is <code>open -a Terminal --args bash -lc "{command}; exec bash"</code>. Test the helper on its own:</p>
